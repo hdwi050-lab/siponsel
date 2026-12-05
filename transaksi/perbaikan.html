@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Reparasi - Terapi Ponsel</title>
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/startbootstrap-sb-admin-2@4.1.4/css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+    <style>
+        .bg-gradient-success { background: linear-gradient(180deg, #1cc88a 10%, #13855c 100%); }
+        .text-gray-800 { color: #3a3b45 !important; }
+        .text-gray-600 { color: #858796 !important; }
+        .uang { text-align: right; }
+        .badge-proses { background-color: #f6c23e; color: #fff; }
+        .badge-selesai { background-color: #1cc88a; color: #fff; }
+        .badge-diambil { background-color: #2e59d9; color: #fff; }
+    </style>
+</head>
+<body id="page-top">
+    <div id="wrapper">
+        <ul class="navbar-nav bg-gradient-success sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="../index.html"><div class="sidebar-brand-text mx-3">Terapi Ponsel</div></a>
+            <hr class="sidebar-divider my-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html"><i class="fas fa-fw fa-home"></i><span>Dasbor</span></a></li>
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Menu</div>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#master">
+                    <i class="fas fa-fw fa-folder"></i><span>Master</span>
+                </a>
+                <div id="master" class="collapse" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="../master/kasir.html">Kasir</a>
+                        <a class="collapse-item" href="../master/barang.html">Barang</a>
+                        <a class="collapse-item" href="../master/jenis-kerusakan.html">Jenis Kerusakan</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item active">
+                <a class="nav-link" href="#" data-toggle="collapse" data-target="#transaksi">
+                    <i class="fas fa-fw fa-folder"></i><span>Transaksi</span>
+                </a>
+                <div id="transaksi" class="collapse show" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="penjualan.html">Penjualan</a>
+                        <a class="collapse-item active" href="perbaikan.html">Reparasi</a>
+                        <a class="collapse-item" href="pengeluaran.html">Pengeluaran</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#laporan">
+                    <i class="fas fa-fw fa-folder"></i><span>Laporan</span>
+                </a>
+                <div id="laporan" class="collapse" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="../laporan/penjualan.html">Laporan Penjualan</a>
+                        <a class="collapse-item" href="../laporan/perbaikan.html">Laporan Reparasi</a>
+                        <a class="collapse-item" href="../laporan/pengeluaran.html">Laporan Pengeluaran</a>
+                        <a class="collapse-item" href="../laporan/keuntungan.html">Laporan Keuntungan</a>
+                        <a class="collapse-item" href="../laporan/stok.html">Laporan Stok</a>
+                    </div>
+                </div>
+            </li>
+            <hr class="sidebar-divider d-none d-md-block">
+            <div class="text-center d-none d-md-inline"><button class="rounded-circle border-0" id="sidebarToggle"></button></div>
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3"><i class="fa fa-bars"></i></button>
+                    <ul class="navbar-nav ml-auto">
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown"><span class="mr-2 d-lg-inline text-gray-600 small">ADMIN</span></a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in">
+                                <a class="dropdown-item" href="../login.html"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>Keluar</a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Transaksi Reparasi</h1>
+                        <button class="btn btn-success btn-sm" data-toggle="modal" data-target="#perbaikanModal">
+                            <i class="fas fa-plus"></i> Tambah Reparasi
+                        </button>
+                    </div>
+
+                    <!-- Filter Status -->
+                    <div class="card shadow mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <div class="form-group mb-0">
+                                        <label>Filter Status</label>
+                                        <select class="form-control select2">
+                                            <option>Semua Status</option>
+                                            <option>Proses</option>
+                                            <option>Selesai</option>
+                                            <option>Diambil</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-group mb-0">
+                                        <label>Tanggal</label>
+                                        <input type="date" class="form-control" value="2026-12-05">
+                                    </div>
+                                </div>
+                                <div class="col-md-3 d-flex align-items-end">
+                                    <button class="btn btn-primary btn-block" onclick="demoAlert()"><i class="fas fa-filter"></i> Filter</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Reparasi -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-tools mr-2"></i>Daftar Reparasi</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover" id="dataTable" width="100%">
+                                    <thead>
+                                        <tr>
+                                            <th>NO. SERVIS</th>
+                                            <th>TGL MASUK</th>
+                                            <th>NAMA PELANGGAN</th>
+                                            <th>HP / TIPE</th>
+                                            <th>KERUSAKAN</th>
+                                            <th>BIAYA</th>
+                                            <th>STATUS</th>
+                                            <th width="100">AKSI</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>SV-2026-0045</td><td>05-12-2026</td><td>Andi Pratama</td><td>iPhone 11</td>
+                                            <td>Ganti Layar LCD</td><td class="uang">850.000</td>
+                                            <td><span class="badge badge-proses">Proses</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-info" onclick="demoAlert()"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-warning" onclick="demoAlert()"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-danger btn-hapus"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>SV-2026-0044</td><td>05-12-2026</td><td>Budi Wijaya</td><td>Xiaomi Redmi Note 10</td>
+                                            <td>Ganti Baterai</td><td class="uang">180.000</td>
+                                            <td><span class="badge badge-selesai">Selesai</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-info" onclick="demoAlert()"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-success" onclick="demoAlert()"><i class="fas fa-check"></i></button>
+                                                <button class="btn btn-sm btn-danger btn-hapus"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>SV-2026-0043</td><td>04-12-2026</td><td>Siti Nurhaliza</td><td>Samsung A54</td>
+                                            <td>Ganti Charging Port</td><td class="uang">250.000</td>
+                                            <td><span class="badge badge-diambil">Diambil</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-info" onclick="demoAlert()"><i class="fas fa-eye"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>SV-2026-0042</td><td>04-12-2026</td><td>Dedi Kusnandar</td><td>Oppo A54</td>
+                                            <td>Ganti Touchscreen</td><td class="uang">450.000</td>
+                                            <td><span class="badge badge-proses">Proses</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-info" onclick="demoAlert()"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-warning" onclick="demoAlert()"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-danger btn-hapus"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>SV-2026-0041</td><td>03-12-2026</td><td>Maya Putri</td><td>iPhone 12 Pro</td>
+                                            <td>Ganti Kamera Belakang</td><td class="uang">1.200.000</td>
+                                            <td><span class="badge badge-selesai">Selesai</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-info" onclick="demoAlert()"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-success" onclick="demoAlert()"><i class="fas fa-check"></i></button>
+                                                <button class="btn btn-sm btn-danger btn-hapus"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>SV-2026-0040</td><td>03-12-2026</td><td>Joko Susilo</td><td>Xiaomi Mi 11</td>
+                                            <td>Water Damage</td><td class="uang">650.000</td>
+                                            <td><span class="badge badge-diambil">Diambil</span></td>
+                                            <td><button class="btn btn-sm btn-info" onclick="demoAlert()"><i class="fas fa-eye"></i></button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>SV-2026-0039</td><td>02-12-2026</td><td>Rina Marlina</td><td>Vivo Y20</td>
+                                            <td>Ganti Speaker</td><td class="uang">150.000</td>
+                                            <td><span class="badge badge-proses">Proses</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-info" onclick="demoAlert()"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-warning" onclick="demoAlert()"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-sm btn-danger btn-hapus"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>SV-2026-0038</td><td>02-12-2026</td><td>Agus Priyono</td><td>Realme C21</td>
+                                            <td>Flash / Software</td><td class="uang">100.000</td>
+                                            <td><span class="badge badge-selesai">Selesai</span></td>
+                                            <td>
+                                                <button class="btn btn-sm btn-info" onclick="demoAlert()"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-sm btn-success" onclick="demoAlert()"><i class="fas fa-check"></i></button>
+                                                <button class="btn btn-sm btn-danger btn-hapus"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto"><div class="copyright text-center my-auto"><span>Copyright &copy; Terapi Ponsel 2026</span></div></div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Modal Tambah Reparasi -->
+    <div class="modal fade" id="perbaikanModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <form>
+                    <div class="modal-header">
+                        <h5 class="modal-title">Tambah Reparasi</h5>
+                        <button class="close" type="button" data-dismiss="modal"><span aria-hidden="true">×</span></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group"><label>Nama Pelanggan</label><input type="text" class="form-control"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group"><label>No. Telepon</label><input type="text" class="form-control"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group"><label>Tipe HP</label><input type="text" class="form-control" placeholder="Contoh: iPhone 11"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group"><label>IMEI / Serial No.</label><input type="text" class="form-control"></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Jenis Kerusakan</label>
+                                    <select class="form-control select2">
+                                        <option>Ganti Layar LCD</option>
+                                        <option>Ganti Baterai</option>
+                                        <option>Ganti Kamera</option>
+                                        <option>Ganti Charging Port</option>
+                                        <option>Water Damage</option>
+                                        <option>Software / Flash</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group"><label>Biaya (Rp)</label><input type="text" class="form-control uang"></div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group"><label>Kelengkapan / Catatan</label><textarea class="form-control" rows="3" placeholder="Contoh: HP + Case + Charger"></textarea></div>
+                            </div>
+                        </div>
+                        <hr>
+                        <button class="btn btn-secondary" type="button" data-dismiss="modal"><i class="fas fa-times"></i> Batal</button>
+                        <button class="btn btn-success float-right" type="submit"><i class="fas fa-save"></i> Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/startbootstrap-sb-admin-2@4.1.4/js/sb-admin-2.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        function demoAlert() { Swal.fire({ icon: 'info', title: 'Mode Demo', text: 'Fitur ini membutuhkan backend server.', confirmButtonColor: '#1cc88a' }); }
+        $(document).ready(function() {
+            $('#dataTable').DataTable();
+            $('.select2').select2({ theme: "classic" });
+            $('.uang').mask('000.000.000.000.000', { reverse: true });
+            $('form').submit(function(e) { e.preventDefault(); demoAlert(); });
+            $('.btn-hapus').click(function(e) { e.preventDefault(); demoAlert(); });
+        });
+    </script>
+</body>
+</html>

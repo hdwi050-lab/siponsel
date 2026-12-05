@@ -1,0 +1,5 @@
+# Redirect root to dashboard
+/             /index.html   301
+
+# SPA-style fallback (optional)
+/*            /index.html   200

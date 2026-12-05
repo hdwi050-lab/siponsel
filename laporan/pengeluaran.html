@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Laporan Pengeluaran - Terapi Ponsel</title>
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/startbootstrap-sb-admin-2@4.1.4/css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <style>
+        .bg-gradient-success { background: linear-gradient(180deg, #1cc88a 10%, #13855c 100%); }
+        .text-gray-800 { color: #3a3b45 !important; }
+        .uang { text-align: right; }
+    </style>
+</head>
+<body id="page-top">
+    <div id="wrapper">
+        <ul class="navbar-nav bg-gradient-success sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="../index.html"><div class="sidebar-brand-text mx-3">Terapi Ponsel</div></a>
+            <hr class="sidebar-divider my-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html"><i class="fas fa-fw fa-home"></i><span>Dasbor</span></a></li>
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Menu</div>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#master">
+                    <i class="fas fa-fw fa-folder"></i><span>Master</span>
+                </a>
+                <div id="master" class="collapse" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="../master/kasir.html">Kasir</a>
+                        <a class="collapse-item" href="../master/barang.html">Barang</a>
+                        <a class="collapse-item" href="../master/jenis-kerusakan.html">Jenis Kerusakan</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#transaksi">
+                    <i class="fas fa-fw fa-folder"></i><span>Transaksi</span>
+                </a>
+                <div id="transaksi" class="collapse" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="../transaksi/penjualan.html">Penjualan</a>
+                        <a class="collapse-item" href="../transaksi/perbaikan.html">Reparasi</a>
+                        <a class="collapse-item" href="../transaksi/pengeluaran.html">Pengeluaran</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item active">
+                <a class="nav-link" href="#" data-toggle="collapse" data-target="#laporan">
+                    <i class="fas fa-fw fa-folder"></i><span>Laporan</span>
+                </a>
+                <div id="laporan" class="collapse show" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="penjualan.html">Laporan Penjualan</a>
+                        <a class="collapse-item" href="perbaikan.html">Laporan Reparasi</a>
+                        <a class="collapse-item active" href="pengeluaran.html">Laporan Pengeluaran</a>
+                        <a class="collapse-item" href="keuntungan.html">Laporan Keuntungan</a>
+                        <a class="collapse-item" href="stok.html">Laporan Stok</a>
+                    </div>
+                </div>
+            </li>
+            <hr class="sidebar-divider d-none d-md-block">
+            <div class="text-center d-none d-md-inline"><button class="rounded-circle border-0" id="sidebarToggle"></button></div>
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3"><i class="fa fa-bars"></i></button>
+                    <ul class="navbar-nav ml-auto">
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown"><span class="mr-2 d-lg-inline text-gray-600 small">ADMIN</span></a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in">
+                                <a class="dropdown-item" href="../login.html"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>Keluar</a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Laporan Pengeluaran</h1>
+                        <button class="btn btn-danger btn-sm" onclick="demoAlert()"><i class="fas fa-file-pdf"></i> Cetak PDF</button>
+                    </div>
+
+                    <!-- Filter -->
+                    <div class="card shadow mb-4">
+                        <div class="card-body">
+                            <div class="row align-items-end">
+                                <div class="col-md-3"><div class="form-group mb-0"><label>Dari Tanggal</label><input type="date" class="form-control" value="2026-12-01"></div></div>
+                                <div class="col-md-3"><div class="form-group mb-0"><label>Sampai Tanggal</label><input type="date" class="form-control" value="2026-12-05"></div></div>
+                                <div class="col-md-3"><div class="form-group mb-0"><label>Kategori</label><select class="form-control"><option>Semua Kategori</option><option>Restock Barang</option><option>Operasional</option><option>Gaji Karyawan</option><option>Lain-lain</option></select></div></div>
+                                <div class="col-md-3"><button class="btn btn-success btn-block" onclick="demoAlert()"><i class="fas fa-filter"></i> Filter</button></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Summary by Kategori -->
+                    <div class="row mb-4">
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-danger shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2"><div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Restock Barang</div><div class="h5 mb-0 font-weight-bold text-gray-800">Rp 15.650.000</div></div>
+                                        <div class="col-auto"><i class="fas fa-box fa-2x text-gray-300"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-warning shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2"><div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Operasional</div><div class="h5 mb-0 font-weight-bold text-gray-800">Rp 3.650.000</div></div>
+                                        <div class="col-auto"><i class="fas fa-store fa-2x text-gray-300"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-info shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2"><div class="text-xs font-weight-bold text-info text-uppercase mb-1">Gaji Karyawan</div><div class="h5 mb-0 font-weight-bold text-gray-800">Rp 6.700.000</div></div>
+                                        <div class="col-auto"><i class="fas fa-users fa-2x text-gray-300"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6 mb-4">
+                            <div class="card border-left-dark shadow h-100 py-2">
+                                <div class="card-body">
+                                    <div class="row no-gutters align-items-center">
+                                        <div class="col mr-2"><div class="text-xs font-weight-bold text-dark text-uppercase mb-1">Total Pengeluaran</div><div class="h5 mb-0 font-weight-bold text-gray-800">Rp 26.000.000</div></div>
+                                        <div class="col-auto"><i class="fas fa-chart-pie fa-2x text-gray-300"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3"><h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-table mr-2"></i>Data Pengeluaran</h6></div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover" id="dataTable" width="100%">
+                                    <thead>
+                                        <tr><th>NO</th><th>TANGGAL</th><th>KATEGORI</th><th>KETERANGAN</th><th>PENERIMA</th><th>JUMLAH</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>01-12-2026</td><td><span class="badge badge-danger">Restock Barang</span></td><td>Pembelian 15 unit LCD iPhone 11</td><td>Supplier C</td><td class="uang">9.750.000</td></tr>
+                                        <tr><td>2</td><td>01-12-2026</td><td><span class="badge badge-secondary">Lain-lain</span></td><td>Biaya perbaikan AC toko</td><td>Teknisi AC</td><td class="uang">450.000</td></tr>
+                                        <tr><td>3</td><td>02-12-2026</td><td><span class="badge badge-info">Gaji Karyawan</span></td><td>Gaji November - Siti Rahayu</td><td>Siti Rahayu</td><td class="uang">3.200.000</td></tr>
+                                        <tr><td>4</td><td>02-12-2026</td><td><span class="badge badge-warning">Operasional</span></td><td>Biaya internet Desember</td><td>Provider XYZ</td><td class="uang">350.000</td></tr>
+                                        <tr><td>5</td><td>03-12-2026</td><td><span class="badge badge-danger">Restock Barang</span></td><td>Pembelian 30 unit charger Type-C</td><td>Supplier A</td><td class="uang">2.250.000</td></tr>
+                                        <tr><td>6</td><td>03-12-2026</td><td><span class="badge badge-warning">Operasional</span></td><td>Pembelian alat servis baru</td><td>Toko Alat</td><td class="uang">1.750.000</td></tr>
+                                        <tr><td>7</td><td>04-12-2026</td><td><span class="badge badge-info">Gaji Karyawan</span></td><td>Gaji November - Budi Santoso</td><td>Budi Santoso</td><td class="uang">3.500.000</td></tr>
+                                        <tr><td>8</td><td>04-12-2026</td><td><span class="badge badge-danger">Restock Barang</span></td><td>Pembelian 20 unit baterai Xiaomi</td><td>Supplier B</td><td class="uang">2.400.000</td></tr>
+                                        <tr><td>9</td><td>05-12-2026</td><td><span class="badge badge-warning">Operasional</span></td><td>Biaya listrik Desember</td><td>PLN</td><td class="uang">850.000</td></tr>
+                                        <tr><td>10</td><td>05-12-2026</td><td><span class="badge badge-danger">Restock Barang</span></td><td>Pembelian 50 unit tempered glass</td><td>Supplier A</td><td class="uang">1.250.000</td></tr>
+                                    </tbody>
+                                    <tfoot class="bg-light font-weight-bold">
+                                        <tr><td colspan="5" class="text-right">TOTAL</td><td class="uang text-danger">25.750.000</td></tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto"><div class="copyright text-center my-auto"><span>Copyright &copy; Terapi Ponsel 2026</span></div></div>
+            </footer>
+        </div>
+    </div>
+
+    <a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/startbootstrap-sb-admin-2@4.1.4/js/sb-admin-2.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function demoAlert() { Swal.fire({ icon: 'info', title: 'Mode Demo', text: 'Fitur ini membutuhkan backend server.', confirmButtonColor: '#1cc88a' }); }
+        $(document).ready(function() {
+            $('#dataTable').DataTable();
+            $('.uang').mask('000.000.000.000.000', { reverse: true });
+        });
+    </script>
+</body>
+</html>

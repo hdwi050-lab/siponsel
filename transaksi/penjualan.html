@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Penjualan - Terapi Ponsel</title>
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/startbootstrap-sb-admin-2@4.1.4/css/sb-admin-2.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
+    <style>
+        .bg-gradient-success { background: linear-gradient(180deg, #1cc88a 10%, #13855c 100%); }
+        .text-gray-800 { color: #3a3b45 !important; }
+        .text-gray-600 { color: #858796 !important; }
+        .uang { text-align: right; }
+    </style>
+</head>
+<body id="page-top">
+    <div id="wrapper">
+        <ul class="navbar-nav bg-gradient-success sidebar sidebar-dark accordion" id="accordionSidebar">
+            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="../index.html"><div class="sidebar-brand-text mx-3">Terapi Ponsel</div></a>
+            <hr class="sidebar-divider my-0">
+            <li class="nav-item"><a class="nav-link" href="../index.html"><i class="fas fa-fw fa-home"></i><span>Dasbor</span></a></li>
+            <hr class="sidebar-divider">
+            <div class="sidebar-heading">Menu</div>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#master">
+                    <i class="fas fa-fw fa-folder"></i><span>Master</span>
+                </a>
+                <div id="master" class="collapse" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="../master/kasir.html">Kasir</a>
+                        <a class="collapse-item" href="../master/barang.html">Barang</a>
+                        <a class="collapse-item" href="../master/jenis-kerusakan.html">Jenis Kerusakan</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item active">
+                <a class="nav-link" href="#" data-toggle="collapse" data-target="#transaksi">
+                    <i class="fas fa-fw fa-folder"></i><span>Transaksi</span>
+                </a>
+                <div id="transaksi" class="collapse show" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item active" href="penjualan.html">Penjualan</a>
+                        <a class="collapse-item" href="perbaikan.html">Reparasi</a>
+                        <a class="collapse-item" href="pengeluaran.html">Pengeluaran</a>
+                    </div>
+                </div>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#laporan">
+                    <i class="fas fa-fw fa-folder"></i><span>Laporan</span>
+                </a>
+                <div id="laporan" class="collapse" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="../laporan/penjualan.html">Laporan Penjualan</a>
+                        <a class="collapse-item" href="../laporan/perbaikan.html">Laporan Reparasi</a>
+                        <a class="collapse-item" href="../laporan/pengeluaran.html">Laporan Pengeluaran</a>
+                        <a class="collapse-item" href="../laporan/keuntungan.html">Laporan Keuntungan</a>
+                        <a class="collapse-item" href="../laporan/stok.html">Laporan Stok</a>
+                    </div>
+                </div>
+            </li>
+            <hr class="sidebar-divider d-none d-md-block">
+            <div class="text-center d-none d-md-inline"><button class="rounded-circle border-0" id="sidebarToggle"></button></div>
+        </ul>
+
+        <div id="content-wrapper" class="d-flex flex-column">
+            <div id="content">
+                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                    <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3"><i class="fa fa-bars"></i></button>
+                    <ul class="navbar-nav ml-auto">
+                        <div class="topbar-divider d-none d-sm-block"></div>
+                        <li class="nav-item dropdown no-arrow">
+                            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown"><span class="mr-2 d-lg-inline text-gray-600 small">ADMIN</span></a>
+                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in">
+                                <a class="dropdown-item" href="../login.html"><i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>Keluar</a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="container-fluid">
+                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                        <h1 class="h3 mb-0 text-gray-800">Transaksi Penjualan</h1>
+                    </div>
+
+                    <!-- Form Transaksi -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3 bg-success text-white">
+                            <h6 class="m-0 font-weight-bold"><i class="fas fa-cash-register mr-2"></i>Form Penjualan</h6>
+                        </div>
+                        <div class="card-body">
+                            <form>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>No. Faktur</label>
+                                            <input type="text" class="form-control" value="PJ-2026-0012" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Tanggal</label>
+                                            <input type="date" class="form-control" value="2026-12-05">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Kasir</label>
+                                            <select class="form-control select2">
+                                                <option>Budi Santoso</option>
+                                                <option>Siti Rahayu</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>Nama Pembeli</label>
+                                            <input type="text" class="form-control" placeholder="Nama pembeli">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label>No. Telepon</label>
+                                            <input type="text" class="form-control" placeholder="No. telepon pembeli">
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row">
+                                    <div class="col-md-5">
+                                        <div class="form-group">
+                                            <label>Pilih Barang</label>
+                                            <select class="form-control select2">
+                                                <option>-- Pilih Barang --</option>
+                                                <option data-harga="850000">Layar LCD iPhone 11 - Rp 850.000</option>
+                                                <option data-harga="180000">Baterai Xiaomi Redmi Note 10 - Rp 180.000</option>
+                                                <option data-harga="125000">Charger Type-C 33W - Rp 125.000</option>
+                                                <option data-harga="35000">Tempered Glass 6.5 inch - Rp 35.000</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label>Qty</label>
+                                            <input type="number" class="form-control" value="1" min="1">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            <label>Harga Satuan</label>
+                                            <input type="text" class="form-control uang" value="0">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <div class="form-group">
+                                            <label>&nbsp;</label>
+                                            <button type="button" class="btn btn-success btn-block" onclick="demoAlert()">
+                                                <i class="fas fa-plus"></i> Tambah
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Keranjang -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-shopping-cart mr-2"></i>Keranjang Belanja</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-striped" width="100%">
+                                    <thead class="bg-light">
+                                        <tr><th width="20">NO</th><th>NAMA BARANG</th><th width="80">QTY</th><th width="150">HARGA</th><th width="150">SUBTOTAL</th><th width="40">#</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>1</td><td>Tempered Glass 6.5 inch</td><td>2</td><td class="uang">35.000</td><td class="uang">70.000</td><td><button class="btn btn-sm btn-danger btn-hapus"><i class="fas fa-times"></i></button></td></tr>
+                                        <tr><td>2</td><td>Charger Type-C 33W</td><td>1</td><td class="uang">125.000</td><td class="uang">125.000</td><td><button class="btn btn-sm btn-danger btn-hapus"><i class="fas fa-times"></i></button></td></tr>
+                                        <tr><td>3</td><td>Kabel Data Type-C 1m</td><td>3</td><td class="uang">45.000</td><td class="uang">135.000</td><td><button class="btn btn-sm btn-danger btn-hapus"><i class="fas fa-times"></i></button></td></tr>
+                                    </tbody>
+                                    <tfoot class="bg-light font-weight-bold">
+                                        <tr><td colspan="4" class="text-right">TOTAL</td><td class="uang text-success">330.000</td><td></td></tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-4 offset-md-8">
+                                    <div class="form-group">
+                                        <label>Bayar</label>
+                                        <input type="text" class="form-control uang form-control-lg" placeholder="Jumlah bayar">
+                                    </div>
+                                    <button class="btn btn-success btn-lg btn-block" onclick="demoAlert()">
+                                        <i class="fas fa-check-circle"></i> Proses Transaksi
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Riwayat Penjualan Hari Ini -->
+                    <div class="card shadow mb-4">
+                        <div class="card-header py-3">
+                            <h6 class="m-0 font-weight-bold text-primary"><i class="fas fa-history mr-2"></i>Riwayat Penjualan Hari Ini</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-bordered table-hover" id="dataTable" width="100%">
+                                    <thead>
+                                        <tr><th>NO FAKTUR</th><th>TANGGAL</th><th>KASIR</th><th>PEMBELI</th><th>TOTAL</th><th width="80">AKSI</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>PJ-2026-0012</td><td>05-12-2026 14:30</td><td>Budi Santoso</td><td>Andi</td><td class="uang">330.000</td><td><button class="btn btn-sm btn-info"><i class="fas fa-eye"></i></button></td></tr>
+                                        <tr><td>PJ-2026-0011</td><td>05-12-2026 13:15</td><td>Siti Rahayu</td><td>Rina</td><td class="uang">850.000</td><td><button class="btn btn-sm btn-info"><i class="fas fa-eye"></i></button></td></tr>
+                                        <tr><td>PJ-2026-0010</td><td>05-12-2026 11:45</td><td>Budi Santoso</td><td>Dedi</td><td class="uang">1.075.000</td><td><button class="btn btn-sm btn-info"><i class="fas fa-eye"></i></button></td></tr>
+                                        <tr><td>PJ-2026-0009</td><td>05-12-2026 10:20</td><td>Ahmad Fauzi</td><td>Maya</td><td class="uang">180.000</td><td><button class="btn btn-sm btn-info"><i class="fas fa-eye"></i></button></td></tr>
+                                        <tr><td>PJ-2026-0008</td><td>05-12-2026 09:00</td><td>Siti Rahayu</td><td>Joko</td><td class="uang">550.000</td><td><button class="btn btn-sm btn-info"><i class="fas fa-eye"></i></button></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <footer class="sticky-footer bg-white">
+                <div class="container my-auto"><div class="copyright text-center my-auto"><span>Copyright &copy; Terapi Ponsel 2026</span></div></div>
+            </footer>
+        </div>
+    </div>
+
+    <a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/startbootstrap-sb-admin-2@4.1.4/js/sb-admin-2.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    <script>
+        function demoAlert() { Swal.fire({ icon: 'info', title: 'Mode Demo', text: 'Fitur transaksi membutuhkan backend server.', confirmButtonColor: '#1cc88a' }); }
+        $(document).ready(function() {
+            $('#dataTable').DataTable();
+            $('.select2').select2({ theme: "classic" });
+            $('.uang').mask('000.000.000.000.000', { reverse: true });
+            $('.btn-hapus').click(function(e) { e.preventDefault(); demoAlert(); });
+            $('form').submit(function(e) { e.preventDefault(); demoAlert(); });
+        });
+    </script>
+</body>
+</html>
